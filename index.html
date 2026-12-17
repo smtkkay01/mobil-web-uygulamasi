@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kadro Pusula">
+  <meta name="description" content="Kadro Pusula ile KPSS Ortaöğretim P94 ilanlarını kural tabanlı eşleştirme ve başvuru takibiyle yönetin.">
+  <meta name="keywords" content="Kadro Pusula, KPSS Ortaöğretim, KPSS P94, lise kamu alımı, kamu personel ilanı">
+  <meta property="og:title" content="Kadro Pusula — KPSS Ortaöğretim · P94">
+  <meta property="og:description" content="KPSS Ortaöğretim P94 ilanlarını keşfedin, koşulları kontrol edin ve başvurularınızı takip edin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kadro Pusula — KPSS Ortaöğretim · P94">
+  <meta name="twitter:description" content="KPSS Ortaöğretim P94 kamu ilanları ve başvuru takibi.">
+  <title>Kadro Pusula — KPSS Ortaöğretim · P94</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="offline-banner" id="offlineBanner" role="status" hidden>Çevrimdışısınız · Kaydedilmiş ilanlarınız kullanılabilir</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Kadro Pusula ana sayfa">
+        <img src="./icon.svg" width="38" height="38" alt="">
+        <span><strong>Kadro Pusula</strong><small>KPSS Ortaöğretim · P94</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="notificationButton" type="button" aria-label="Bildirim merkezi" title="Bildirimler">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          <span class="notification-dot" id="notificationDot" hidden></span>
+        </button>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="summary-strip">
+      <strong id="profileSummary">P94 81,0 · Kod 2001</strong>
+      <span class="summary-divider" aria-hidden="true"></span>
+      <span class="sample-badge" id="sourceBadge" title="Resmi kaynaklardan otomatik veri çekilmediğinde örnek kayıtlar gösterilir.">ÖRNEK VERİ</span>
+      <span id="lastUpdated">Yükleniyor...</span>
+      <span class="summary-note">P94 uygunluğunu ve şartları resmi ilan üzerinden doğrulayın.</span>
+    </div>
+
+    <section class="quick-search" id="quickSearchSection" aria-label="İlan arama ve hızlı filtreler">
+      <label class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Kurum, unvan, şehir veya nitelik kodu ara" autocomplete="off" aria-label="İlanlarda ara">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <div class="quick-chips" id="quickChips" aria-label="Hızlı filtreler">
+        <button class="quick-chip" type="button" data-quick="suitable">Bana uygun</button>
+        <button class="quick-chip" type="button" data-quick="urgent">Acil</button>
+        <button class="quick-chip" type="button" data-quick="interviewless">Mülakatsız</button>
+        <button class="quick-chip" type="button" data-quick="new">Yeni</button>
+        <button class="quick-chip" type="button" data-quick="channel" data-value="Kariyer Kapısı">Kariyer Kapısı</button>
+        <span id="profileCityChips" class="profile-city-chips"></span>
+      </div>
+    </section>
+
+    <section class="listing-view" id="listingView">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KPSS ORTAÖĞRETİM · P94</p>
+          <h1 id="listingHeading">Güncel ilanlar</h1>
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+      </div>
+
+      <div class="listing-toolbar">
+        <button class="filter-trigger" id="filterButton" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+          <span>Filtrele</span>
+          <b id="activeFilterCount" hidden>0</b>
+        </button>
+        <label class="sort-control">
+          <span>Sırala</span>
+          <select id="sortSelect" aria-label="İlanları sırala">
+            <option value="match">En uyumlu</option>
+            <option value="deadline">Son başvuru</option>
+            <option value="newest">En yeni</option>
+            <option value="quota">Kontenjan</option>
+            <option value="score">Taban puan</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="listing-grid" id="listingGrid" aria-live="polite" aria-busy="true">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <p class="pagination-note" id="paginationNote"></p>
+    </section>
+
+    <section class="tracking-view" id="trackingView" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BAŞVURU PANON</p>
+          <h1>Takibim</h1>
+        </div>
+        <span class="muted" id="trackingCount">0 takipte</span>
+      </div>
+      <div class="board-filters" id="boardFilters">
+        <button class="board-filter active" type="button" data-board-status="all">Tümü</button>
+        <button class="board-filter" type="button" data-board-status="İncelenecek">İncelenecek</button>
+        <button class="board-filter" type="button" data-board-status="Başvuruldu">Başvuruldu</button>
+        <button class="board-filter" type="button" data-board-status="Mülakat-Sonuç">Mülakat / Sonuç</button>
+      </div>
+      <div class="listing-grid" id="trackingGrid"></div>
+    </section>
+
+    <section class="profile-view" id="profileView" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KİŞİSEL ALAN</p>
+          <h1>Profil</h1>
+        </div>
+      </div>
+
+      <form class="profile-form" id="profileForm">
+        <p class="muted">Eşleşmeler yalnızca burada belirttiğiniz değerlere göre, açık ve kural tabanlı hesaplanır.</p>
+        <div class="profile-fields">
+          <label>KPSS P94 puanı
+            <input class="field" id="profileScore" type="number" min="0" max="100" step="0.01" required>
+          </label>
+          <label>Nitelik kodları
+            <input class="field" id="profileCodes" type="text" placeholder="2001, 2023" required>
+            <small>Birden fazla kodu virgülle ayırın.</small>
+          </label>
+          <label>Yaş (isteğe bağlı)
+            <input class="field" id="profileAge" type="number" min="16" max="100" placeholder="Belirtmek istemiyorum">
+          </label>
+          <label>Ehliyet sınıfı
+            <select class="field" id="profileLicense">
+              <option value="">Belirtmek istemiyorum</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="BE">BE</option>
+              <option value="C">C</option>
+              <option value="CE">CE</option>
+              <option value="D">D</option>
+              <option value="DE">DE</option>
+            </select>
+          </label>
+          <label>Cinsiyet (isteğe bağlı)
+            <select class="field" id="profileGender">
+              <option value="">Belirtmek istemiyorum</option>
+              <option value="kadın">Kadın</option>
+              <option value="erkek">Erkek</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="choice-fieldset">
+          <legend>Hedef şehirler</legend>
+          <p class="muted small">Seçtiğiniz şehirler hızlı filtre çubuğunda görünür. Boş bırakırsanız tüm Türkiye baz alınır.</p>
+          <input class="field city-search" id="profileCitySearch" type="search" placeholder="Şehir ara..." aria-label="Profil şehirlerinde ara" hidden>
+          <div id="profileCityOptions" class="choice-grid"></div>
+        </fieldset>
+
+        <fieldset class="choice-fieldset">
+          <legend>Özel belgeler</legend>
+          <div class="choice-grid">
+            <label class="check-option"><input type="checkbox" name="profileCertificate" value="ÖGG Kartı"> ÖGG Kartı</label>
+            <label class="check-option"><input type="checkbox" name="profileCertificate" value="6225 Bilgisayar Sertifikası"> 6225 Bilgisayar Sertifikası</label>
+          </div>
+        </fieldset>
+
+        <button class="button button-primary" type="submit">Profili kaydet</button>
+      </form>
+
+      <section class="profile-panel">
+        <div class="section-heading"><div><p class="eyebrow">BİLDİRİM TERCİHLERİ</p><h2>Uyarılar</h2></div></div>
+        <div class="preference-list">
+          <label class="check-option"><input type="checkbox" id="prefSuitable"> Yalnızca bana uygun ilanlar</label>
+          <label class="check-option"><input type="checkbox" id="prefCities"> Hedef şehirlerimdeki ilanlar</label>
+          <label class="check-option"><input type="checkbox" id="prefUrgent" checked> Takipteki acil başvuru uyarıları</label>
+        </div>
+        <div class="backup-actions">
+          <button class="button button-quiet" id="requestNotifications" type="button">Tarayıcı bildirim iznini aç</button>
+          <button class="button button-quiet" id="openInstallGuide" type="button">Ana ekrana ekle rehberi</button>
+        </div>
+      </section>
+
+      <section class="profile-panel">
+        <div class="section-heading"><div><p class="eyebrow">CİHAZINDA SAKLANIR</p><h2>Yedekleme</h2></div></div>
+        <p class="muted">Profil, takip, evrak listesi, notlar ve gizlenen ilan bilgileri yalnızca bu tarayıcıda saklanır.</p>
+        <div class="backup-actions">
+          <button class="button button-quiet" type="button" id="exportBackup">JSON yedek al</button>
+          <button class="button button-quiet" type="button" id="importBackup">Yedeği geri yükle</button>
+          <input id="backupFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+
+      <section class="profile-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">GİZLENENLER</p><h2>Gizlediğim ilanlar</h2></div>
+          <span class="muted" id="hiddenCount"></span>
+        </div>
+        <div id="hiddenListingList" class="hidden-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Ana gezinme">
+    <button class="nav-item active" type="button" data-view="listings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9M9 20v-6h6v6"></path></svg>
+      <span>İlanlar</span>
+    </button>
+    <button class="nav-item" type="button" data-view="tracking">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v16L12 17l-7.5 4V5A1.5 1.5 0 0 1 6 3.5Z"></path></svg>
+      <span>Takibim</span>
+      <b class="nav-count" id="watchCount" hidden>0</b>
+    </button>
+    <button class="nav-item" type="button" data-view="profile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <aside class="install-banner" id="installBanner" hidden>
+    <span class="install-icon" aria-hidden="true">↗</span>
+    <span class="install-copy">
+      <strong>Uygulamayı ana ekrana ekle</strong>
+      <small id="installHint">İlan takibin elinin altında olsun</small>
+    </span>
+    <button class="button button-primary button-small" type="button" id="installButton">Yükle</button>
+    <button class="icon-button close-install" type="button" id="closeInstall" aria-label="Kapat">×</button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="sheet" id="filtersSheet" aria-labelledby="filtersTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="filtersTitle">İlan arama ölçütleri</h2>
+      <button class="icon-button" type="button" data-close="filtersSheet" aria-label="Kapat">×</button>
+    </div>
+    <form class="sheet-content form-grid" id="filtersForm">
+      <fieldset class="choice-fieldset">
+        <legend>Şehir</legend>
+        <label class="check-option"><input type="checkbox" id="filterAllTurkey"> Tüm Türkiye</label>
+        <input class="field city-search" id="filterCitySearch" type="search" placeholder="Şehir ara..." aria-label="Filtre şehirlerinde ara" hidden>
+        <div id="filterCityOptions" class="choice-grid"></div>
+      </fieldset>
+      <fieldset class="choice-fieldset">
+        <legend>Alım türü</legend>
+        <div class="choice-grid">
+          <label class="check-option"><input type="checkbox" name="filterRecruitment" value="merkezi"> Merkezi Atama (ÖSYM)</label>
+          <label class="check-option"><input type="checkbox" name="filterRecruitment" value="sozlesmeli"> Sözleşmeli / Açıktan (4/B)</label>
+          <label class="check-option"><input type="checkbox" name="filterRecruitment" value="isci"> İŞKUR Sürekli İşçi</label>
+        </div>
+      </fieldset>
+      <label class="check-option switch-option"><input type="checkbox" id="filterInterviewless"> Sadece mülakatsızlar</label>
+      <fieldset class="choice-fieldset">
+        <legend>Başvuru kanalı</legend>
+        <div class="choice-grid">
+          <label class="check-option"><input type="checkbox" name="filterChannel" value="Kariyer Kapısı"> Kariyer Kapısı</label>
+          <label class="check-option"><input type="checkbox" name="filterChannel" value="ÖSYM AİS"> ÖSYM AİS</label>
+          <label class="check-option"><input type="checkbox" name="filterChannel" value="İŞKUR"> İŞKUR</label>
+          <label class="check-option"><input type="checkbox" name="filterChannel" value="Belirtilmemiş"> Başvuru kanalı belirtilmemiş</label>
+          <label class="check-option"><input type="checkbox" name="filterChannel" value="Kurum Sitesi"> Kurum Sitesi</label>
+        </div>
+      </fieldset>
+      <label>Kurum türü
+        <select class="field" id="filterInstitutionType">
+          <option value="">Tümü</option>
+          <option value="Bakanlık">Bakanlık</option>
+          <option value="Belediye">Belediye</option>
+          <option value="Üniversite">Üniversite</option>
+          <option value="Kamu Kurumu">Diğer kamu kurumu</option>
+          <option value="Organize Sanayi">Organize Sanayi</option>
+        </select>
+      </label>
+      <label>Son başvuru
+        <select class="field" id="filterDeadline">
+          <option value="">Tüm tarihler</option>
+          <option value="3">3 gün içinde</option>
+          <option value="7">7 gün içinde</option>
+          <option value="30">30 gün içinde</option>
+        </select>
+      </label>
+      <div class="sheet-actions">
+        <button class="button button-quiet" type="button" id="resetFilters">Temizle</button>
+        <button class="button button-primary" type="submit">İlanları göster</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="detailSheet" aria-labelledby="detailTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="detailTitle">İlan detayı</h2>
+      <button class="icon-button" type="button" data-close="detailSheet" aria-label="Kapat">×</button>
+    </div>
+    <div class="sheet-content" id="detailContent"></div>
+    <div class="detail-sticky-actions" id="detailActions"></div>
+  </dialog>
+
+  <dialog class="sheet" id="notificationSheet" aria-labelledby="notificationTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="notificationTitle">Bildirimler</h2>
+      <button class="icon-button" type="button" data-close="notificationSheet" aria-label="Kapat">×</button>
+    </div>
+    <div class="sheet-content">
+      <div id="notificationList" class="notification-list"></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet welcome-sheet" id="welcomeSheet" aria-labelledby="welcomeTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <div>
+        <p class="eyebrow">3 KISA ADIM</p>
+        <h2 id="welcomeTitle">Eşleşmeni ayarla</h2>
+      </div>
+      <button class="icon-button" type="button" id="closeWelcome" aria-label="Atla">×</button>
+    </div>
+    <form id="welcomeForm" class="sheet-content form-grid">
+      <div class="welcome-progress" aria-label="Karşılama adımı">
+        <span class="welcome-dot active"></span>
+        <span class="welcome-dot"></span>
+        <span class="welcome-dot"></span>
+      </div>
+      <section class="welcome-step" data-welcome-step="0">
+        <label>KPSS P94 puanın
+          <input class="field" id="welcomeScore" type="number" min="0" max="100" step="0.01" placeholder="Örn. 81" required>
+        </label>
+        <p class="muted small">Bu bilgi yalnızca cihazında saklanır.</p>
+      </section>
+      <section class="welcome-step" data-welcome-step="1" hidden>
+        <label>Nitelik kodların
+          <input class="field" id="welcomeCodes" type="text" placeholder="2001" required>
+        </label>
+        <p class="muted small">Genel lise mezunları için kod 2001'dir. Birden fazla kodu virgülle ayırabilirsin.</p>
+      </section>
+      <section class="welcome-step" data-welcome-step="2" hidden>
+        <p class="step-title">Hedef şehirlerin <span class="muted">(isteğe bağlı)</span></p>
+        <div id="welcomeCityOptions" class="choice-grid"></div>
+      </section>
+      <div class="sheet-actions">
+        <button class="button button-quiet" type="button" id="welcomeBack" hidden>Geri</button>
+        <button class="button button-primary" type="button" id="welcomeContinue">Devam et</button>
+      </div>
+      <button class="text-button skip-welcome" type="button" id="welcomeSkip">Atla · Varsayılan 81 puan / 2001 kodu kullan</button>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="installGuideSheet" aria-labelledby="installGuideTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="installGuideTitle">Ana ekrana ekle</h2>
+      <button class="icon-button" type="button" data-close="installGuideSheet" aria-label="Kapat">×</button>
+    </div>
+    <div class="sheet-content">
+      <p><b>iPhone / iPad (Safari):</b> Alt çubuktaki Paylaş <b>↑</b> simgesine dokun, ardından <b>“Ana Ekrana Ekle”</b> seçeneğini onayla.</p>
+      <p><b>Android (Chrome):</b> Sağ üst menüden <b>“Uygulamayı yükle”</b> veya <b>“Ana ekrana ekle”</b> seçeneğine dokun.</p>
+      <p class="muted small">Uygulama kurulumu ve bildirim desteği için sitenin HTTPS üzerinden (ör. GitHub Pages) açılması gerekir.</p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="codeSheet" aria-labelledby="codeTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="codeTitle">Nitelik kodu</h2>
+      <button class="icon-button" type="button" data-close="codeSheet" aria-label="Kapat">×</button>
+    </div>
+    <div class="sheet-content" id="codeDescription"></div>
+  </dialog>
+</body>
+</html>

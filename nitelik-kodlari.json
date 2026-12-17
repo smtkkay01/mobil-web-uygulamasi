@@ -1,0 +1,58 @@
+{
+  "2001": {
+    "title": "Herhangi bir ortaöğretim kurumundan mezun olmak",
+    "detail": "Genel lise, Anadolu lisesi, fen lisesi, meslek lisesi veya imam hatip lisesi dahil tüm ortaöğretim mezunları bu kodla başvurabilir."
+  },
+  "2023": {
+    "title": "Elektrik-Elektronik Teknolojisi Alanı mezunları",
+    "detail": "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi alanı ve ilgili dallarından mezun olmak."
+  },
+  "2029": {
+    "title": "Bilişim Teknolojileri Alanı mezunları",
+    "detail": "Ortaöğretim kurumlarının Bilişim Teknolojileri alanı ve dallarından mezun olmak."
+  },
+  "2049": {
+    "title": "İnşaat Teknolojisi Alanı mezunları",
+    "detail": "Ortaöğretim kurumlarının İnşaat Teknolojisi alanı ve dallarından mezun olmak."
+  },
+  "2061": {
+    "title": "Makine Teknolojisi Alanı mezunları",
+    "detail": "Ortaöğretim kurumlarının Makine Teknolojisi alanı ve dallarından mezun olmak."
+  },
+  "2111": {
+    "title": "Hemşirelik / Sağlık Hizmetleri Alanı mezunları",
+    "detail": "Ortaöğretim kurumlarının ilgili sağlık hizmetleri veya hemşirelik dallarından mezun olmak."
+  },
+  "6205": {
+    "title": "Sürücü / Teknik saha özel şartı",
+    "detail": "Kurum tarafından belirlenen teknik destek veya sürücülük nitelik koşulunu taşımak."
+  },
+  "6225": {
+    "title": "MEB Onaylı Bilgisayar İşletmeni Sertifikası",
+    "detail": "M.E.B. onaylı bilgisayar işletmeni sertifikasına sahip olmak ya da öğrenimi sırasında bilgisayar dersi aldığını transkriptle belgelemek."
+  },
+  "6506": {
+    "title": "B sınıfı sürücü belgesine sahip olmak",
+    "detail": "Son başvuru tarihi itibarıyla geçerli en az B sınıfı sürücü belgesine sahip olmak."
+  },
+  "6519": {
+    "title": "Sürücü belgesi ve aktif araç kullanım şartı",
+    "detail": "İlanda belirtilen sınıf (B, C, D vb.) sürücü belgesine ve varsa gerekli deneyim süresine sahip olmak."
+  },
+  "6551": {
+    "title": "Özel Güvenlik Görevlisi (ÖGG) Kimlik Kartı",
+    "detail": "5188 sayılı kanun kapsamında geçerlilik süresi dolmamış silahlı/silahsız özel güvenlik kimlik kartına sahip olmak."
+  },
+  "7225": {
+    "title": "Güvenlik tahkikatı olumlu sonuçlanmak",
+    "detail": "Atama öncesinde yürütülen güvenlik soruşturması ve arşiv araştırmasının olumlu sonuçlanması."
+  },
+  "7300": {
+    "title": "Vardiyalı çalışmaya engel durumu olmamak",
+    "detail": "Kurumun ihtiyaçları doğrultusunda gece ve gündüz vardiyalı çalışma düzenine uygun olmak."
+  },
+  "7322": {
+    "title": "Fiziki yeterlilik ve boy-kilo şartı",
+    "detail": "İlgili yönetmelikte belirtilen boy, kilo ve fiziki yeterlilik standartlarını karşılamak."
+  }
+}
