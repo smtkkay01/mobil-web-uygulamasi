@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T17:26:58+03:00",
+  "updated_at": "2026-12-22T01:24:47+03:00",
   "is_sample": false,
   "source_note": "Kariyer Kapısı RSS, Memurlar.net ve ÖSYM canlı akışından derlenmiştir. P94 şartı özet metinde geçmeyen ilanlar ayrıca işaretlenir.",
   "listings": [
@@ -875,7 +875,7 @@
       "institution_type": "Bakanlık",
       "position": "4/B Sözleşmeli Gemi Adamı Alım İlanı",
       "city": "Türkiye Geneli",
-      "quota": 3,
+      "quota": null,
       "minimum_score": null,
       "previous_cutoff": null,
       "qualification_codes": [],
@@ -892,7 +892,7 @@
       "official_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=94601122-d801-4b92-903d-5af34ac94338",
       "source_url": null,
       "source_label": null,
-      "secondary_url": "https://ilan.memurlar.net/ilan/87288/tarim-ve-orman-bakanligi-3-sozlesmeli-gemi-adami-alacak.html",
+      "secondary_url": null,
       "needs_detail_check": true,
       "ortaogretim_verified": false,
       "summary": "TARIM VE ORMAN BAKANLIĞI - TARIM VE ORMAN BAKANLIĞI - 4/B SÖZLEŞMELİ GEMİ ADAMI ALIM İLANI",
@@ -1357,7 +1357,7 @@
       "license_requirement": null,
       "gender_requirement": null,
       "required_certificates": [],
-      "published_at": "2026-12-21",
+      "published_at": "2026-12-22",
       "application_deadline": null,
       "official_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=3b413041-ee84-4df1-994e-a41d7838ac79",
       "source_url": null,
